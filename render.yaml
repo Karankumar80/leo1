@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: trackle-dashboard
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: AIO_USER
+        sync: false
+      - key: AIO_KEY
+        sync: false
+      - key: FEEDS
+        sync: false
+
